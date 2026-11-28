@@ -19,12 +19,14 @@ A command-line personal finance management application built with Python using O
 ```text
 personal-finance-tracker/
 ├── data/
-│   └── sample_transactions.json  # Example JSON data structure
-├── finance_tracker.py            # Core Transaction, Income, Expense, and FinanceTracker classes
-├── main.py                       # CLI menu and user interaction loop
-├── test_tracker.py               # Automated pytest unit test suite
-├── .gitignore                    # Excludes .venv, __pycache__, and local data
-└── README.md                     # Project documentation
+│   └── transactions.json   # Example JSON data structure
+├── tests/
+│   └── test_finance_tracker.py    # Automated pytest unit test suite
+├── finance_tracker.py             # Core FinanceTracker class (calculations, grouping, JSON save/load)
+├── transaction.py                 # Transaction parent class and Income/Expense subclasses
+├── main.py                        # CLI menu and user interaction loop
+├── .gitignore                     # Excludes .venv, __pycache__, and local data
+└── README.md                      # Project documentation
 ```
 
 ## Installation & Setup
@@ -48,7 +50,7 @@ python main.py
 
 Run the automated test suite:
 ```bash
-pytest -v
+python -m pytest -v
 ```
 
 ## Example Output
