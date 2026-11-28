@@ -6,6 +6,7 @@ from datetime import date
 
 def main():
     tracker = FinanceTracker()
+    tracker.load_from_file()
 
     while True:
         print("""
@@ -41,6 +42,7 @@ Welcome to Personal Finance Tracker
 
             transaction = Income(amount, category, date.today())
             tracker.add_transaction(transaction)
+            tracker.save_to_file()  # Save immediately after adding income
             print("Income added successfully!")
 
         elif choice == "2":
@@ -61,6 +63,7 @@ Welcome to Personal Finance Tracker
 
             transaction = Expense(amount, category, date.today())
             tracker.add_transaction(transaction)
+            tracker.save_to_file()  # Save immediately after adding expense
             print("Expense added successfully!") 
             
                
@@ -103,6 +106,7 @@ Welcome to Personal Finance Tracker
                 try:
                     index = int(user_input) - 1
                     removed = tracker.delete_transaction(index)
+                    tracker.save_to_file()  # Save immediately deleting transaction
                     print(f"Deleted: {removed}")
                     break
                 except (ValueError, IndexError):
